@@ -1,0 +1,44 @@
+{
+  "connectors": {
+    "github": {
+      "id": "github",
+      "title": "GitHub",
+      "transport_recommended": "http",
+      "transports": ["http"],
+      "config_defaults": {
+        "url": "https://api.githubcopilot.com/mcp/readonly",
+        "headers": {
+          "X-MCP-Toolsets": "repos",
+          "X-MCP-Readonly": "true"
+        },
+        "auth_type": "bearer"
+      },
+      "auth": {
+        "required": true,
+        "type": "bearer",
+        "fields": {
+          "pat": {
+            "label": "GitHub PAT",
+            "required": true
+          }
+        }
+      }
+    },
+    "amap": {
+      "id": "amap",
+      "title": "Amap",
+      "transport_recommended": "http",
+      "transports": ["http", "sse"],
+      "config_defaults": {
+        "http_url": "https://mcp.amap.com/mcp",
+        "sse_url": "https://mcp.amap.com/sse",
+        "auth_type": "query"
+      },
+      "auth": {
+        "required": false,
+        "type": "query",
+        "fields": {}
+      }
+    }
+  }
+}
